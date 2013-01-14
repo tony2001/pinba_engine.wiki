@@ -1,0 +1,32 @@
+Pinba engine defines and uses the following configuration directives (in my.cnf).<br>
+Keep in mind that they cannot be used until the plugin is loaded!
+
+==pinba_port==
+
+<code>pinba_port</code> - port used by data collector. Default value is 30002.
+
+==pinba_address==
+
+<code>pinba_address</code> - IP address to listen at (leave it empty if you want to listen at any IP).
+
+==pinba_stats_gathering_period==
+
+<code>pinba_stats_gathering_period</code> (microseconds) - defines how often the collector thread has to lock down both request and temporary pool in order to process incoming packets and drop outdated ones. Default value is 10000 microseconds, i.e. it checks for new data 100 times per sec.
+
+{{note|Make sure UDP buffer in your system is big enough to store arriving packages. Check out <code>netstat -s &#124; grep "receive errors"</code> output - if the number constantly grows, then you need to increase the buffer. Linux users can do that using <code>echo "<new value>" > /proc/sys/net/core/rmem_default</code>. See also [http://download.oracle.com/docs/cd/E18930_01/html/821-2431/abeis.html#glglz this article].}}
+
+==pinba_stats_history==
+
+<code>pinba_stats_history</code> (seconds) - defines how old can be data in the request pool. Pinba deletes outdated data before processing incoming packets, this setting defines what to consider "old". Default value is 900 seconds, i.e. the data will stay for 15 minutes (15 * 60 sec), but only if the request pool will not overflow.
+
+==pinba_temp_pool_size==
+
+<code>pinba_temp_pool_size</code> - temporary pool size. The value should not be too low, or Pinba will start dropping incoming packets. Default value is 10000, but in some cases you might want to increase it.
+
+==pinba_request_pool_size==
+
+<code>pinba_request_pool_size</code> - this is basically the number of request records to store. If you set the value to, say, 10000, Pinba will be able store 10000 requests packets at maximum and newer requests will overwrite the old ones. The rule of thumb is to use this formula: <max expected requests per second> * <stats_history> = <request pool size>. Default value is 1000000.
+
+==pinba_tag_report_timeout==
+
+<code>pinba_tag_report_timeout</code> (seconds) - defines how long to update tag report after the last read from the report. The report data is first generated when you read it for the first time (hence the first query might take a while..), but after that it's updated on the fly. This setting defines how long the data is updated. Default value is -1, i.e. keep the data updated forever.
