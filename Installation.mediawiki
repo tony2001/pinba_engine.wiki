@@ -1,0 +1,87 @@
+[[_TOC_]]
+
+==Installation requirements==
+
+Pinba requires MySQL 5.1.x+ or MariaDB 5.1.43+ sources to be built and MySQL 5.1.x+ or MariaDB 5.1.43+ installation to run.<br>
+MySQL 5.1 is the first version which supports pluggable storage engines, so older MySQL versions cannot and will not be supported.
+
+{{Note|1=In order to build Pinba you need to execute <code>./configure ..options... && cd include && make</code> in MySQL sources, otherwise <code>my_config.h</code> will be missing.<br> Make sure you use the same configure options for the sources and MySQL server you're going to use (if you don't build it yourself using the same sources), otherwise you might experience unpredictable crashes and other problems. Pay special attention to these options: <code>--with-big-tables</code>, <code>--with-debug</code>.
+See also [http://bugs.mysql.com/bug.php?id=44722 this] and [http://bugs.mysql.com/bug.php?id=60872 this] bug reports.}}
+
+Libraries required:
+* Google Protocol Buffers - http://code.google.com/p/protobuf (the only one required both for server and clients)
+* Judy - http://judy.sf.net
+* libevent - http://monkey.org/~provos/libevent/ (this one may be already installed in your system, just make sure you have its headers installed, too).
+Please make sure libevent is 1.4.1+ at the very least, older versions are not supported.
+
+Optionally used:
+* Hoard memory allocator - http://www.hoard.org
+
+Using <code>--with-hoard</code> option you can add compiled-in Hoard support. It helps to reduce memory consumption (and Pinba is quite memory hungry when it comes to millions of timers). 2x smaller memory footprint with Hoard is what we regularly see.
+
+==Building Pinba engine==
+
+Unpack the Pinba engine archive and start the good old configure & make procedure:
+
+ # ./configure \
+       --with-mysql=/path/to/the/sources/of/mysql-5.1 \
+       --with-judy=/judy/prefix \
+       --with-protobuf=/protobuf/prefix \
+       --with-event=/event/prefix \
+       --libdir=/path/to/mysql/plugin/dir
+ # make install
+
+The <code>--libdir</code> option is required in order to get the library installed into the correct directory (but you can always put the lib there manually). Usually the path looks like <code>''&lt;MySQL install prefix&gt;''/lib/mysql/plugin</code>, so if you've installed MySQL using <code>/usr/local/mysql</code> prefix, the path should be <code>/usr/local/mysql/lib/mysql/plugin</code>.
+
+===Some Ubuntu-specific hints===
+
+(c) Max Romanovsky
+
+These instructions apply to standard mysql-server installation from packages.
+
+1. Download and install these packages:
+* libprotobuf-dev
+* libprotobuf-lite7
+* libprotobuf7
+* protobuf-compiler
+* libjudydebian1
+* libevent-dev
+* libevent-2.0-5
+* libevent-core-2.0-5
+* libevent-extra-2.0-5
+* libevent-openssl-2.0-5
+* libevent-pthreads-2.0-5
+2. Download MySQL sources to some dir: `cd /some/dir && apt-get source mysql-server`.<br>
+3. Run `mysqlbug` and copy string with `.configure` options.<br>
+4. Run `./configure <this options> && cd include && make`.<br>
+5. Process to steps described in [http://pinba.org/wiki/Installation#Building_Pinba_engine Official Manual].<br>
+
+==Pinba engine installation==
+
+After you've installed the plugin into the correct plugin directory, you need to enable it in MySQL.<br>
+To do this log in to the MySQL console (as root) and execute the following:
+
+ mysql> INSTALL PLUGIN pinba SONAME 'libpinba_engine.so';
+
+We'd also suggest you to create a separate database, this way:
+
+ mysql> CREATE DATABASE pinba;
+
+And then create the default tables:
+
+ # mysql -D pinba < default_tables.sql
+
+You can create more tables later, but these are the default ones.
+
+==Pinba extension installation==
+
+In order to build Pinba extension you need ''Google Protocol Buffers'' and the PHP development package installed, which includes ''phpize'', ''php-config'' and PHP headers. When you have it, you may proceed with unpacking the archive with the Pinba PHP extension sources and the following commands:
+ # phpize
+ # ./configure --with-pinba=<Google Protobuf install prefix>
+ # make install
+
+{{Note|1=PHP >= 5.2.0 is required to build Pinba PHP extension.}}
+
+You might want to add <code>--with-php-config=/path/to/php-config</code> if ''php-config'' script is not in your <code>PATH</code>.
+
+Don't forget to add ''pinba.so'' to your php.ini and enable Pinba using <code>pinba.enabled=1</code>, see [[PHP extension|PHP extension]] for more details.

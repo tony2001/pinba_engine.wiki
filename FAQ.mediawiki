@@ -1,0 +1,11 @@
+===What does the name mean?===
+
+The name is actually an abbreviation which stands for "'''P'''hp '''I'''s '''N'''ot a '''B'''ottleneck '''A'''nymore".<br>
+Pinba was named so by its original creator - Andrei Nigmatulin.
+
+'Pinba' also happens to mean 'rainbow lorikeet' in [http://en.wikipedia.org/wiki/List_of_Australian_Aboriginal_languages#A Ayapathu] according to [http://www.websters-online-dictionary.org/translation/Ayapathu/pinba Webster], but that was figured out way later.<br>
+Thanks to [http://www.flickr.com/photos/obie099/ Jeffry B] for his [http://www.flickr.com/photos/obie099/2259472230/ nice photo] which is used as Pinba logo.
+
+===What's Pinba license?===
+
+Pinba is licensed under GNU GPL.

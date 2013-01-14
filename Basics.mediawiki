@@ -1,8 +1,8 @@
 =How it works=
 
-[[Manual:PHP extension|Pinba PHP extension]] creates a data packet on request shutdown and sends it to the configured Pinba server. The packet is sent over UDP, so there is no need to establish connection and it doesn't affect PHP's performance in any way. This also means some packets may be lost, as UDP is not reliable by its nature, but that should not bother you much.
+[[PHP extension|Pinba PHP extension]] creates a data packet on request shutdown and sends it to the configured Pinba server. The packet is sent over UDP, so there is no need to establish connection and it doesn't affect PHP's performance in any way. This also means some packets may be lost, as UDP is not reliable by its nature, but that should not bother you much.
 
-Pinba server listening to the configured port (see [[Manual:Configuration#pinba.port|pinba.port]]) reads and decodes arriving data packets, adding them to the temporary pool. The temporary pool is needed to prevent too frequent locking of the main pool, which might slow down the queries. Periodically (see [[Manual:Configuration#pinba.stats_gathering_period|pinba.stats_gathering_period]]) Pinba locks down the main pool of records and merges records from the temporary pool. It also drops outdated records (see [[Manual:Configuration#pinba.stats_history|pinba.stats_history]]) and updates indexes and base reports in the same moment. Tag reports are also updated, if any.
+Pinba server listening to the configured port (see [[Configuration#pinba.port|pinba.port]]) reads and decodes arriving data packets, adding them to the temporary pool. The temporary pool is needed to prevent too frequent locking of the main pool, which might slow down the queries. Periodically (see [[Configuration#pinba.stats_gathering_period|pinba.stats_gathering_period]]) Pinba locks down the main pool of records and merges records from the temporary pool. It also drops outdated records (see [[Configuration#pinba.stats_history|pinba.stats_history]]) and updates indexes and base reports in the same moment. Tag reports are also updated, if any.
 
 Both main and temporary pools are implemented as cyclic buffers of limited size, created on startup and never re-allocated, so newer records always overwrite older ones.
 
@@ -14,8 +14,8 @@ Pinba tables can be divided into two categories:
 * raw data tables
 * reports
 
-[[Manual:Raw data tables|Raw data tables]] contain raw request data (surprise!). Please bear in mind that access to the raw data is relatively slow (the number of records might reach millions and there are NO indexes except for primary keys, so almost any operation requires full table scan).<br>
-[[Manual:Reports|Reports]] were created in order to speed up the most frequent operations by aggregating data on-the-fly, when new request data arrives.
+[[Raw data tables|Raw data tables]] contain raw request data (surprise!). Please bear in mind that access to the raw data is relatively slow (the number of records might reach millions and there are NO indexes except for primary keys, so almost any operation requires full table scan).<br>
+[[Reports|Reports]] were created in order to speed up the most frequent operations by aggregating data on-the-fly, when new request data arrives.
 
 =Data=
 
@@ -56,7 +56,7 @@ This code creates a timer, which you can later use in tag reports. With these ta
 * how often dbs2 server is queried and how much time it takes
 * how often SELECTs are performed (on dbs2 and in total) and how much time they take
 
-[[Manual:Raw data tables|Raw data tables]] also provide access to raw timers data, so you can check for any abnormalities yourself. 
+[[Raw data tables|Raw data tables]] also provide access to raw timers data, so you can check for any abnormalities yourself. 
 
 
-Timers are set by user using API provided by [[Manual:PHP extension|Pinba extension]].
+Timers are set by user using API provided by [[PHP extension|Pinba extension]].
