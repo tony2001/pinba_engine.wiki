@@ -1,4 +1,3 @@
-
 ==Installation requirements==
 
 Pinba requires MySQL 5.1.x+ or MariaDB 5.1.43+ sources to be built and MySQL 5.1.x+ or MariaDB 5.1.43+ installation to run.<br>
@@ -30,7 +29,7 @@ Unpack the Pinba engine archive and start the good old configure & make procedur
        --libdir=/path/to/mysql/plugin/dir
  # make install
 
-The <code>--libdir</code> option is required in order to get the library installed into the correct directory (but you can always put the lib there manually). Usually the path looks like <code>''&lt;MySQL install prefix&gt;''/lib/mysql/plugin</code>, so if you've installed MySQL using <code>/usr/local/mysql</code> prefix, the path should be <code>/usr/local/mysql/lib/mysql/plugin</code>.
+The <code>--libdir</code> option is required in order to get the library installed into the correct directory (but you can always put the lib there manually). Usually the path looks like <code>[MySQL install prefix]/lib/mysql/plugin</code>, so if you've installed MySQL using <code>/usr/local/mysql</code> prefix, the path should be <code>/usr/local/mysql/lib/mysql/plugin</code>.
 
 ===Some Ubuntu-specific hints===
 
