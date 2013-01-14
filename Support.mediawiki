@@ -1,0 +1,15 @@
+==In English==
+
+'''General development and support mailing list:''' pinba-engine@googlegroups.com<br>
+'''Web archive''': http://groups.google.com/group/pinba-engine<br>
+'''Official language''': English<br>
+<br>
+You can subscribe to the list without creating a Google account by sending an empty email to '''pinba-engine+subscribe@googlegroups.com''' (and unsubscribe using '''pinba-engine+unsubscribe@googlegroups.com''').
+
+==In Russian==
+
+'''General development and support mailing list:''' pinba-engine-ru@googlegroups.com<br>
+'''Web archive''': http://groups.google.com/group/pinba-engine-ru<br>
+'''Official language''': Russian<br>
+<br>
+You can subscribe to the list without creating a Google account by sending an empty email to '''pinba-engine-ru+subscribe@googlegroups.com''' (and unsubscribe using '''pinba-engine-ru+unsubscribe@googlegroups.com''').
