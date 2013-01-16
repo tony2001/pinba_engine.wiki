@@ -63,7 +63,7 @@ Examples:
   [2001:db8::c0:ffee]:30002
   [example.com]:30002
 
-==PHP API==
+==Functions==
 
 ===pinba_timer_start()===
 <pre>
