@@ -46,11 +46,13 @@ The last element needs a detailed explanation.<br>
 Tags are used to mark timers and are in some way similar to object properties. Each tag has a name and a value, both strings. Timer tags are used to group timer in tag reports.<br>
 ''Two timers with similar sets of tags are merged on request shutdown and hit_count of the resulting timer is set to 2.''<br>
 Short example:
-<source lang="php">
+
+```php
 $t = pinba_timer_start(array("group"=>"mysql", "server"=>"dbs2", "operation"=>"select"));
 $result = mysql_query("SELECT ...", $connection);
 pinba_timer_stop($t);
-</source>
+```
+
 This code creates a timer, which you can later use in tag reports. With these tags you can get the following data from appropriate tag reports:
 * how often mysql is used and how much time is spent on mysql operations in total
 * how often dbs2 server is queried and how much time it takes
