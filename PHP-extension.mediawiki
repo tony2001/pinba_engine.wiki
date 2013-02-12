@@ -90,6 +90,20 @@ Parameters:<br>
 Return values:<br>
 Returns true on success and false on failure (if the timer has already been stopped).
 
+===pinba_timer_add()===
+<pre>
+resource pinba_timer_add(array tags, int value[, array data])
+</pre>
+Creates new timer. This timer is already ''stopped'' and have specified time value.
+
+Parameters:<br>
+''tags'' - an array of tags and their values in the form of "tag" => "value". Cannot contain numeric indexes for obvious reasons.<br>
+''value'' - timer value for new timer.
+''data'' - optional array with user data, ''not'' sent to the server.
+
+Return values:<br>
+Always returns new timer resource.
+
 ===pinba_timer_delete()===
 <pre>
 bool pinba_timer_delete(resource timer)
