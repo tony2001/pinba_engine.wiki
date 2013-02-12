@@ -98,7 +98,7 @@ Creates new timer. This timer is already ''stopped'' and have specified time val
 
 Parameters:<br>
 ''tags'' - an array of tags and their values in the form of "tag" => "value". Cannot contain numeric indexes for obvious reasons.<br>
-''value'' - timer value for new timer.
+''value'' - timer value for new timer.<br>
 ''data'' - optional array with user data, ''not'' sent to the server.
 
 Return values:<br>
