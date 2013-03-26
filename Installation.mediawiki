@@ -72,7 +72,7 @@ You can create more tables later, but these are the default ones.
 
 In order to build Pinba extension you need ''Google Protocol Buffers'' and the PHP development package installed, which includes ''phpize'', ''php-config'' and PHP headers. When you have it, you may proceed with unpacking the archive with the Pinba PHP extension sources and the following commands:
  # phpize
- # ./configure --with-pinba=<Google Protobuf install prefix>
+ # ./configure --enable-pinba=<Google Protobuf install prefix>
  # make install
 
 {{Note|1=PHP >= 5.2.0 is required to build Pinba PHP extension.}}
