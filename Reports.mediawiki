@@ -214,8 +214,9 @@ Request data grouped by <code>hostname</code>, <code>server_name</code> and <cod
 There are no predefined tag reports, as they depend on the name of tags you use, so you're supposed to create them yourself.<br>
 At the moment only reports with grouping by 1 and 2 tags are supported.<br>
 There are also two (this seems to be a kind of magic number ...) types of tag reports:
-* tag_info
-* tag_report
+* tag_info - aggregated by the value of the specified tag
+* tag_report - aggregated by the tag value and script name
+* tag_report2 - aggregated by the tag value, script name, hostname and server_name
 
 ===tag info by 1 tag===
 
@@ -285,7 +286,7 @@ You can create custom tag_info2 table using the following syntax:
 
 ===tag report with grouping by script name and tag value===
 
-Timer data grouped by script name and value of the specified tag. 
+Timer data grouped by script name and value of the specified tag.
 
 Table structure:
  +-------------+--------------+------+-----+---------+-------+
@@ -310,6 +311,39 @@ Table structure:
   `hit_per_sec` float DEFAULT NULL,
   `timer_value` float DEFAULT NULL
  ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tag_report:foo'
+</source>
+
+===tag report with grouping by script name, tag value, hostname and server name===
+
+Timer data grouped by script name, hostname, serve name and the value of the specified tag.
+
+Table structure:
+ +-------------+--------------+------+-----+---------+-------+
+ | Field       | Type         | Null | Key | Default | Extra |
+ +-------------+--------------+------+-----+---------+-------+
+ | script_name | varchar(128) | YES  |     | NULL    |       |
+ | tag_value   | varchar(32)  | YES  |     | NULL    |       |
+ | req_count   | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec | float        | YES  |     | NULL    |       |
+ | hit_count   | int(11)      | YES  |     | NULL    |       |
+ | hit_per_sec | float        | YES  |     | NULL    |       |
+ | timer_value | float        | YES  |     | NULL    |       |
+ | hostname    | varchar(32)  | YES  |     | NULL    |       |
+ | server_name | varchar(64)  | YES  |     | NULL    |       |
+ +-------------+--------------+------+-----+---------+-------+
+
+<source lang="mysql">
+ CREATE TABLE `tag_report_foo` (
+  `script_name` varchar(128) DEFAULT NULL,
+  `tag_value` varchar(32) DEFAULT NULL,
+  `req_count` int(11) DEFAULT NULL,
+  `req_per_sec` float DEFAULT NULL,
+  `hit_count` int(11) DEFAULT NULL,
+  `hit_per_sec` float DEFAULT NULL,
+  `timer_value` float DEFAULT NULL,
+  `hostname` varchar(32) DEFAULT NULL,
+  `server_name` varchar(64) DEFAULT NULL
+ ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tag_report2:foo'
 </source>
 
 ===tag report with grouping by script name and 2 tags===
