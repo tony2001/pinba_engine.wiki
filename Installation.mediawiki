@@ -9,7 +9,8 @@ In order to build Pinba you need to execute ''./configure ..options... && cd inc
 '''Make sure you use the same configure options for the sources and MySQL server you're going to use''' (if you don't build it yourself using the same sources), otherwise you might experience unpredictable crashes and other problems. Pay special attention to these options: ''--with-big-tables'', ''--with-debug''.
 
 Libraries required:
-* Google Protocol Buffers - http://code.google.com/p/protobuf (the only one required both for server and clients)
+* Google Protocol Buffers - http://code.google.com/p/protobuf (the only one required both for server and clients) 
+Please check you are using protobuf < 2.5.0 
 * Judy - http://judy.sf.net
 * libevent - http://monkey.org/~provos/libevent/ (this one may be already installed in your system, just make sure you have its headers installed, too).
 Please make sure libevent is 1.4.1+ at the very least, older versions are not supported.
