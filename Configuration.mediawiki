@@ -27,3 +27,6 @@ Make sure UDP buffer in your system is big enough to store arriving packages. Ch
 
 <code>pinba_request_pool_size</code> - this is basically the number of request records to store. If you set the value to, say, 10000, Pinba will be able store 10000 requests packets at maximum and newer requests will overwrite the old ones. The rule of thumb is to use this formula: <max expected requests per second> * <stats_history> = <request pool size>. Default value is 1000000.
 
+==pinba_histogram_max_time==
+
+<code>pinba_histogram_max_time</code> - default maximal time for histograms.
