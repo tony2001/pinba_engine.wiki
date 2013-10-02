@@ -40,7 +40,7 @@ You can use this directive in the two ways:
 or
  AAA.BBB.CCC.DDD:XXXX
 where "AAA.BBB.CCC.DDD" is IP address and "XXXX" is port number.<br>
-Can ''not'' be modified using '''ini_set()''' function (PHP_INI_SYSTEM|PHP_INI_PERDIR).<br>
+Before version 1.1.0 this value could ''not'' be modified using '''ini_set()''' function, but this is not true anymore.<br>
 The default port value is ''30002'' (UDP).
 
 Since ''April 2010'' support for IPv6, host names and service names has been added to the ''Pinba'' extension. Since IPv6 addresses contain colons, it is not possible to use the above syntax to specify IPv6 addresses with a port number or service name. To work around that problem, the syntax known from the ''Apache'' webserver has been implemented, using square brackets to delimit IPv6 addresses.
@@ -236,12 +236,55 @@ Example:
    }
  }
 </pre>
+
+===pinba_schema_set()===
+<pre>
+bool pinba_schema_set(string schema)
+</pre>
+Set request schema (HTTP/HTTPS/whatever).
+
 ===pinba_script_name_set()===
 <pre>
 bool pinba_script_name_set(string script_name)
 </pre>
 Set custom script name instead of $_SERVER['SCRIPT_NAME'] used by default.<br> 
 Useful for those using front controllers, when all requests are served by one PHP script.
+
+===pinba_server_name_set()===
+<pre>
+bool pinba_server_name_set(string server_name)
+</pre>
+Set custom server name instead of $_SERVER['SERVER_NAME'] used by default.<br> 
+
+===pinba_request_time_set()===
+<pre>
+bool pinba_request_time_set(float request_time)
+</pre>
+Set custom request time.
+
+===pinba_tag_set()===
+<pre>
+bool pinba_tag_set(string tag, string value)
+</pre>
+Set/update request tag.
+
+===pinba_tag_get()===
+<pre>
+string pinba_tag_get(string tag)
+</pre>
+Get previously set request tag value.
+
+===pinba_tag_delete()===
+<pre>
+bool pinba_tag_delete(string tag)
+</pre>
+Delete previously set request tag.
+
+===pinba_tags_get()===
+<pre>
+array pinba_tags_get()
+</pre>
+Return an array of all previously set request tags.
 
 ===pinba_hostname_set()===
 <pre>
