@@ -9,11 +9,12 @@ In order to build Pinba you need to execute ''./configure ..options... && cd inc
 '''Make sure you use the same configure options for the sources and MySQL server you're going to use''' (if you don't build it yourself using the same sources), otherwise you might experience unpredictable crashes and other problems. Pay special attention to these options: ''--with-big-tables'', ''--with-debug''.
 
 Libraries required:
-* Google Protocol Buffers - http://code.google.com/p/protobuf (the only one required both for server and clients) 
-Please check you are using protobuf &lt; 2.5.0 
 * Judy - http://judy.sf.net
 * libevent - http://monkey.org/~provos/libevent/ (this one may be already installed in your system, just make sure you have its headers installed, too).
 Please make sure libevent is 1.4.1+ at the very least, older versions are not supported.
+
+Pinba versions < 1.1.0 also required this library:
+* Google Protocol Buffers 2.5.0+ - http://code.google.com/p/protobuf
 
 ==Building Pinba engine==
 
@@ -22,10 +23,18 @@ Unpack the Pinba engine archive and start the good old configure & make procedur
  # ./configure \
        --with-mysql=/path/to/the/sources/of/mysql-5.1 \
        --with-judy=/judy/prefix \
-       --with-protobuf=/protobuf/prefix \
        --with-event=/event/prefix \
        --libdir=/path/to/mysql/plugin/dir
  # make install
+
+For Pinba versions < 1.1.0 use this line:
+
+ # ./configure \
+       --with-mysql=/path/to/the/sources/of/mysql-5.1 \
+       --with-judy=/judy/prefix \
+       --with-protobuf=/protobuf/prefix \
+       --with-event=/event/prefix \
+       --libdir=/path/to/mysql/plugin/dir
 
 The ''--libdir'' option is required in order to get the library installed into the correct directory (but you can always put the lib there manually). Usually the path looks like ''[MySQL install prefix]/lib/mysql/plugin'', so if you've installed MySQL using ''/usr/local/mysql'' prefix, the path should be ''/usr/local/mysql/lib/mysql/plugin''.
 
@@ -71,12 +80,10 @@ You can create more tables later, but these are the default ones.
 
 ==Pinba extension installation==
 
-In order to build Pinba extension you need ''Google Protocol Buffers'' and the PHP development package installed, which includes ''phpize'', ''php-config'' and PHP headers. When you have it, you may proceed with unpacking the archive with the Pinba PHP extension sources and the following commands:
+In order to build Pinba extension you need PHP -devel package installed, which includes ''phpize'', ''php-config'' and PHP headers. When you have it, you may proceed with unpacking the archive with the Pinba PHP extension sources and the following commands:
  # phpize
- # ./configure --enable-pinba=<Google Protobuf install prefix>
+ # ./configure --enable-pinba
  # make install
-
-{{Note|1=PHP >= 5.2.0 is required to build Pinba PHP extension.}}
 
 You might want to add ''--with-php-config=/path/to/php-config'' if ''php-config'' script is not in your ''PATH''.
 
