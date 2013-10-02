@@ -2,6 +2,71 @@ There are two types of reports available:
 # basic reports - request data grouped by different fields
 # tag reports - grouped by tag values
 
+==General info on reports==
+
+Reports are just 'virtual' tables that represent pre-processed raw data in Pinba.
+Running queries on raw data is very expensive and not quite reliable, since the data keeps updating in realtime.
+
+You can create arbitrary number of custom reports (of any existing type) - to do that just create the table and run first SELECT query on it, the initial report state will be generated (that might take some time, be patient) and the report will be kept updated from then on. 
+Please remember that all the report table fields are hardcoded, you can't change their order and/or type, but table or field names are up to your choice. 
+ENGINE and COMMENT attributes are also essential - creating a table with a different ENGINE value means that Pinba won't even know it exists; COMMENT is used to specify report type and parameters.
+
+===Conditions===
+
+At the moment all reports support the following conditions:
+* min_time - minimal request time
+* max_time - maximal request time
+
+Examples:<br>
+info report including data only from the requests that took more than 0.5 sec
+ COMMENT='info::min_time=0.1'
+
+info report including data only from the requests that took more than 0.5 sec, but less than 1 sec:
+ COMMENT='info::min_time=0.1,max_time=1'
+
+===Request tags===
+
+Request tags are used to differentiate requests of different types. A request my have an arbitrary number of tags.
+
+Example:<br>
+info report including data only from the requests from Chrome browser:
+ COMMENT='info::tag.browser=chrome'
+
+info report including data only from the requests from Chrome browser that took more than 0.1 sec:
+ COMMENT='info::tag.browser=chrome,min_time=0.1'
+of course, for this to work you need to set 'browser' tag to 'chrome' in the script (using pinba_tag_set() for PHP).
+
+===Percentiles===
+
+Percentiles are additional fields that you may add to the reports. 
+Median is the 50th percentile and it's hardcoded in all reports, but if you want to add other percentiles, use the syntax described below.
+
+Example:<br>
+info report with 95th and 75th percentiles:
+ COMMENT='info:::75,95'
+
+info report including data only from the requests from Chrome browser that took more than 0.1 sec with 75th and 95th percentiles:
+ COMMENT='info::tag.browser=chrome,min_time=0.1:75,95'
+
+Of course, in order to see these percentiles you also have to add two new fields when creating the table: 
+<code>
+CREATE TABLE `info_01_browser_chrome_75_95` (
+	`req_count` int(11) DEFAULT NULL,
+	`time_total` float DEFAULT NULL,
+	`ru_utime_total` float DEFAULT NULL,
+	`ru_stime_total` float DEFAULT NULL,
+	`time_interval` int(11) DEFAULT NULL,
+	`kbytes_total` float DEFAULT NULL,
+	`memory_footprint` float DEFAULT NULL,
+	`req_time_median` float DEFAULT NULL,
+	`index_value` varchar(256) DEFAULT NULL,
+	`p75` float DEFAULT NULL,
+	`p95` float DEFAULT NULL
+) ENGINE=PINBA COMMENT='info::tag.browser=chrome,min_time=0.1:75,95';
+</code>
+
+Request tags, conditions and percentiles can be freely combined.
+
 ==Basic reports==
 
 ===info===
@@ -9,18 +74,21 @@ There are two types of reports available:
 The most basic report of all.
 Table structure:
 
- +----------------+---------+------+-----+---------+-------+
- | Field          | Type    | Null | Key | Default | Extra |
- +----------------+---------+------+-----+---------+-------+
- | req_count      | int(11) | YES  |     | NULL    |       |
- | time_total     | float   | YES  |     | NULL    |       |
- | ru_utime_total | float   | YES  |     | NULL    |       |
- | ru_stime_total | float   | YES  |     | NULL    |       |
- | time_interval  | int(11) | YES  |     | NULL    |       |
- | kbytes_total   | int(11) | YES  |     | NULL    |       |
- +----------------+---------+------+-----+---------+-------+
+ +------------------+--------------+------+-----+---------+-------+
+ | Field            | Type         | Null | Key | Default | Extra |
+ +------------------+--------------+------+-----+---------+-------+
+ | req_count        | int(11)      | YES  |     | NULL    |       |
+ | time_total       | float        | YES  |     | NULL    |       |
+ | ru_utime_total   | float        | YES  |     | NULL    |       |
+ | ru_stime_total   | float        | YES  |     | NULL    |       |
+ | time_interval    | int(11)      | YES  |     | NULL    |       |
+ | kbytes_total     | float        | YES  |     | NULL    |       |
+ | memory_footprint | float        | YES  |     | NULL    |       |
+ | req_time_median  | float        | YES  |     | NULL    |       |
+ +------------------+--------------+------+-----+---------+-------+
 
-It can be also represented by this query:
+This is what you would theoretically get with this query (but you most likely won't because the data is changing while you're reading it. 
+There's also no MEDIAN() function in MySQL):
 <source lang="mysql">
 SELECT 
   COUNT(*) as req_count, 
@@ -28,7 +96,9 @@ SELECT
   SUM(ru_utime) as ru_utime_total, 
   SUM(ru_stime) as ru_stime_total,
   MAX(timestamp) - MIN(timestamp) as time_interval,  
-  SUM(doc_size) as kbytes_total 
+  SUM(doc_size) as kbytes_total,
+  SUM(memory_footprint) as memory_footprint,
+  MEDIAN(req_time) as req_time_median
 FROM request
 </source>
 
@@ -40,73 +110,85 @@ Request data grouped by <code>script_name</code>.
 
 Table structure:
 
- +------------------+--------------+------+-----+---------+-------+
- | Field            | Type         | Null | Key | Default | Extra |
- +------------------+--------------+------+-----+---------+-------+
- | req_count        | int(11)      | YES  |     | NULL    |       |
- | req_per_sec      | float        | YES  |     | NULL    |       |
- | req_time_total   | float        | YES  |     | NULL    |       |
- | req_time_percent | float        | YES  |     | NULL    |       |
- | req_time_per_sec | float        | YES  |     | NULL    |       |
- | ru_utime_total   | float        | YES  |     | NULL    |       |
- | ru_utime_percent | float        | YES  |     | NULL    |       |
- | ru_utime_per_sec | float        | YES  |     | NULL    |       |
- | ru_stime_total   | float        | YES  |     | NULL    |       |
- | ru_stime_percent | float        | YES  |     | NULL    |       |
- | ru_stime_per_sec | float        | YES  |     | NULL    |       |
- | traffic_total    | float        | YES  |     | NULL    |       |
- | traffic_percent  | float        | YES  |     | NULL    |       |
- | traffic_per_sec  | float        | YES  |     | NULL    |       |
- | script_name      | varchar(128) | YES  |     | NULL    |       |
- +------------------+--------------+------+-----+---------+-------+
+ +--------------------------+--------------+------+-----+---------+-------+
+ | Field                    | Type         | Null | Key | Default | Extra |
+ +--------------------------+--------------+------+-----+---------+-------+
+ | req_count                | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec              | float        | YES  |     | NULL    |       |
+ | req_time_total           | float        | YES  |     | NULL    |       |
+ | req_time_percent         | float        | YES  |     | NULL    |       |
+ | req_time_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_utime_total           | float        | YES  |     | NULL    |       |
+ | ru_utime_percent         | float        | YES  |     | NULL    |       |
+ | ru_utime_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_stime_total           | float        | YES  |     | NULL    |       |
+ | ru_stime_percent         | float        | YES  |     | NULL    |       |
+ | ru_stime_per_sec         | float        | YES  |     | NULL    |       |
+ | traffic_total            | float        | YES  |     | NULL    |       |
+ | traffic_percent          | float        | YES  |     | NULL    |       |
+ | traffic_per_sec          | float        | YES  |     | NULL    |       |
+ | script_name              | varchar(128) | YES  |     | NULL    |       |
+ | memory_footprint_total   | float        | YES  |     | NULL    |       |
+ | memory_footprint_percent | float        | YES  |     | NULL    |       |
+ | req_time_median          | float        | YES  |     | NULL    |       |
+ | index_value              | varchar(256) | YES  |     | NULL    |       |
+ +--------------------------+--------------+------+-----+---------+-------+
 
 ===report_by_server_name===
 
 Request data grouped by <code>server_name</code>.
 
- +------------------+-------------+------+-----+---------+-------+
- | Field            | Type        | Null | Key | Default | Extra |
- +------------------+-------------+------+-----+---------+-------+
- | req_count        | int(11)     | YES  |     | NULL    |       |
- | req_per_sec      | float       | YES  |     | NULL    |       |
- | req_time_total   | float       | YES  |     | NULL    |       |
- | req_time_percent | float       | YES  |     | NULL    |       |
- | req_time_per_sec | float       | YES  |     | NULL    |       |
- | ru_utime_total   | float       | YES  |     | NULL    |       |
- | ru_utime_percent | float       | YES  |     | NULL    |       |
- | ru_utime_per_sec | float       | YES  |     | NULL    |       |
- | ru_stime_total   | float       | YES  |     | NULL    |       |
- | ru_stime_percent | float       | YES  |     | NULL    |       |
- | ru_stime_per_sec | float       | YES  |     | NULL    |       |
- | traffic_total    | float       | YES  |     | NULL    |       |
- | traffic_percent  | float       | YES  |     | NULL    |       |
- | traffic_per_sec  | float       | YES  |     | NULL    |       |
- | server_name      | varchar(64) | YES  |     | NULL    |       |
- +------------------+-------------+------+-----+---------+-------+
+ +--------------------------+--------------+------+-----+---------+-------+
+ | Field                    | Type         | Null | Key | Default | Extra |
+ +--------------------------+--------------+------+-----+---------+-------+
+ | req_count                | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec              | float        | YES  |     | NULL    |       |
+ | req_time_total           | float        | YES  |     | NULL    |       |
+ | req_time_percent         | float        | YES  |     | NULL    |       |
+ | req_time_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_utime_total           | float        | YES  |     | NULL    |       |
+ | ru_utime_percent         | float        | YES  |     | NULL    |       |
+ | ru_utime_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_stime_total           | float        | YES  |     | NULL    |       |
+ | ru_stime_percent         | float        | YES  |     | NULL    |       |
+ | ru_stime_per_sec         | float        | YES  |     | NULL    |       |
+ | traffic_total            | float        | YES  |     | NULL    |       |
+ | traffic_percent          | float        | YES  |     | NULL    |       |
+ | traffic_per_sec          | float        | YES  |     | NULL    |       |
+ | server_name              | varchar(64)  | YES  |     | NULL    |       |
+ | memory_footprint_total   | float        | YES  |     | NULL    |       |
+ | memory_footprint_percent | float        | YES  |     | NULL    |       |
+ | req_time_median          | float        | YES  |     | NULL    |       |
+ | index_value              | varchar(256) | YES  |     | NULL    |       |
+ +--------------------------+--------------+------+-----+---------+-------+
 
 ===report_by_hostname===
 
 Request data grouped by <code>hostname</code>.
 
- +------------------+-------------+------+-----+---------+-------+
- | Field            | Type        | Null | Key | Default | Extra |
- +------------------+-------------+------+-----+---------+-------+
- | req_count        | int(11)     | YES  |     | NULL    |       |
- | req_per_sec      | float       | YES  |     | NULL    |       |
- | req_time_total   | float       | YES  |     | NULL    |       |
- | req_time_percent | float       | YES  |     | NULL    |       |
- | req_time_per_sec | float       | YES  |     | NULL    |       |
- | ru_utime_total   | float       | YES  |     | NULL    |       |
- | ru_utime_percent | float       | YES  |     | NULL    |       |
- | ru_utime_per_sec | float       | YES  |     | NULL    |       |
- | ru_stime_total   | float       | YES  |     | NULL    |       |
- | ru_stime_percent | float       | YES  |     | NULL    |       |
- | ru_stime_per_sec | float       | YES  |     | NULL    |       |
- | traffic_total    | float       | YES  |     | NULL    |       |
- | traffic_percent  | float       | YES  |     | NULL    |       |
- | traffic_per_sec  | float       | YES  |     | NULL    |       |
- | hostname         | varchar(16) | YES  |     | NULL    |       |
- +------------------+-------------+------+-----+---------+-------+
+ +--------------------------+--------------+------+-----+---------+-------+
+ | Field                    | Type         | Null | Key | Default | Extra |
+ +--------------------------+--------------+------+-----+---------+-------+
+ | req_count                | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec              | float        | YES  |     | NULL    |       |
+ | req_time_total           | float        | YES  |     | NULL    |       |
+ | req_time_percent         | float        | YES  |     | NULL    |       |
+ | req_time_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_utime_total           | float        | YES  |     | NULL    |       |
+ | ru_utime_percent         | float        | YES  |     | NULL    |       |
+ | ru_utime_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_stime_total           | float        | YES  |     | NULL    |       |
+ | ru_stime_percent         | float        | YES  |     | NULL    |       |
+ | ru_stime_per_sec         | float        | YES  |     | NULL    |       |
+ | traffic_total            | float        | YES  |     | NULL    |       |
+ | traffic_percent          | float        | YES  |     | NULL    |       |
+ | traffic_per_sec          | float        | YES  |     | NULL    |       |
+ | hostname                 | varchar(32)  | YES  |     | NULL    |       |
+ | memory_footprint_total   | float        | YES  |     | NULL    |       |
+ | memory_footprint_percent | float        | YES  |     | NULL    |       |
+ | req_time_median          | float        | YES  |     | NULL    |       |
+ | index_value              | varchar(256) | YES  |     | NULL    |       |
+ +--------------------------+--------------+------+-----+---------+-------+
 
 ===report_by_server_and_script===
 
@@ -137,77 +219,89 @@ Request data grouped by <code>server_name</code> and <code>script_name</code>.
 
 Request data grouped by <code>hostname</code> and <code>script_name</code>.
 
- +------------------+--------------+------+-----+---------+-------+
- | Field            | Type         | Null | Key | Default | Extra |
- +------------------+--------------+------+-----+---------+-------+
- | req_count        | int(11)      | YES  |     | NULL    |       |
- | req_per_sec      | float        | YES  |     | NULL    |       |
- | req_time_total   | float        | YES  |     | NULL    |       |
- | req_time_percent | float        | YES  |     | NULL    |       |
- | req_time_per_sec | float        | YES  |     | NULL    |       |
- | ru_utime_total   | float        | YES  |     | NULL    |       |
- | ru_utime_percent | float        | YES  |     | NULL    |       |
- | ru_utime_per_sec | float        | YES  |     | NULL    |       |
- | ru_stime_total   | float        | YES  |     | NULL    |       |
- | ru_stime_percent | float        | YES  |     | NULL    |       |
- | ru_stime_per_sec | float        | YES  |     | NULL    |       |
- | traffic_total    | float        | YES  |     | NULL    |       |
- | traffic_percent  | float        | YES  |     | NULL    |       |
- | traffic_per_sec  | float        | YES  |     | NULL    |       |
- | hostname         | varchar(16)  | YES  |     | NULL    |       |
- | script_name      | varchar(128) | YES  |     | NULL    |       |
- +------------------+--------------+------+-----+---------+-------+
+ +--------------------------+--------------+------+-----+---------+-------+
+ | Field                    | Type         | Null | Key | Default | Extra |
+ +--------------------------+--------------+------+-----+---------+-------+
+ | req_count                | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec              | float        | YES  |     | NULL    |       |
+ | req_time_total           | float        | YES  |     | NULL    |       |
+ | req_time_percent         | float        | YES  |     | NULL    |       |
+ | req_time_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_utime_total           | float        | YES  |     | NULL    |       |
+ | ru_utime_percent         | float        | YES  |     | NULL    |       |
+ | ru_utime_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_stime_total           | float        | YES  |     | NULL    |       |
+ | ru_stime_percent         | float        | YES  |     | NULL    |       |
+ | ru_stime_per_sec         | float        | YES  |     | NULL    |       |
+ | traffic_total            | float        | YES  |     | NULL    |       |
+ | traffic_percent          | float        | YES  |     | NULL    |       |
+ | traffic_per_sec          | float        | YES  |     | NULL    |       |
+ | hostname                 | varchar(32)  | YES  |     | NULL    |       |
+ | script_name              | varchar(128) | YES  |     | NULL    |       |
+ | memory_footprint_total   | float        | YES  |     | NULL    |       |
+ | memory_footprint_percent | float        | YES  |     | NULL    |       |
+ | req_time_median          | float        | YES  |     | NULL    |       |
+ | index_value              | varchar(256) | YES  |     | NULL    |       |
+ +--------------------------+--------------+------+-----+---------+-------+
 
 ===report_by_hostname_and_server===
 
 Request data grouped by <code>hostname</code> and <code>server_name</code>.
 
- +------------------+-------------+------+-----+---------+-------+
- | Field            | Type        | Null | Key | Default | Extra |
- +------------------+-------------+------+-----+---------+-------+
- | req_count        | int(11)     | YES  |     | NULL    |       |
- | req_per_sec      | float       | YES  |     | NULL    |       |
- | req_time_total   | float       | YES  |     | NULL    |       |
- | req_time_percent | float       | YES  |     | NULL    |       |
- | req_time_per_sec | float       | YES  |     | NULL    |       |
- | ru_utime_total   | float       | YES  |     | NULL    |       |
- | ru_utime_percent | float       | YES  |     | NULL    |       |
- | ru_utime_per_sec | float       | YES  |     | NULL    |       |
- | ru_stime_total   | float       | YES  |     | NULL    |       |
- | ru_stime_percent | float       | YES  |     | NULL    |       |
- | ru_stime_per_sec | float       | YES  |     | NULL    |       |
- | traffic_total    | float       | YES  |     | NULL    |       |
- | traffic_percent  | float       | YES  |     | NULL    |       |
- | traffic_per_sec  | float       | YES  |     | NULL    |       |
- | hostname         | varchar(16) | YES  |     | NULL    |       |
- | server_name      | varchar(64) | YES  |     | NULL    |       |
- +------------------+-------------+------+-----+---------+-------+
+ +--------------------------+--------------+------+-----+---------+-------+
+ | Field                    | Type         | Null | Key | Default | Extra |
+ +--------------------------+--------------+------+-----+---------+-------+
+ | req_count                | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec              | float        | YES  |     | NULL    |       |
+ | req_time_total           | float        | YES  |     | NULL    |       |
+ | req_time_percent         | float        | YES  |     | NULL    |       |
+ | req_time_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_utime_total           | float        | YES  |     | NULL    |       |
+ | ru_utime_percent         | float        | YES  |     | NULL    |       |
+ | ru_utime_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_stime_total           | float        | YES  |     | NULL    |       |
+ | ru_stime_percent         | float        | YES  |     | NULL    |       |
+ | ru_stime_per_sec         | float        | YES  |     | NULL    |       |
+ | traffic_total            | float        | YES  |     | NULL    |       |
+ | traffic_percent          | float        | YES  |     | NULL    |       |
+ | traffic_per_sec          | float        | YES  |     | NULL    |       |
+ | hostname                 | varchar(32)  | YES  |     | NULL    |       |
+ | server_name              | varchar(64)  | YES  |     | NULL    |       |
+ | memory_footprint_total   | float        | YES  |     | NULL    |       |
+ | memory_footprint_percent | float        | YES  |     | NULL    |       |
+ | req_time_median          | float        | YES  |     | NULL    |       |
+ | index_value              | varchar(256) | YES  |     | NULL    |       |
+ +--------------------------+--------------+------+-----+---------+-------+
 
 ===report_by_hostname_server_and_script===
 
 Request data grouped by <code>hostname</code>, <code>server_name</code> and <code>script_name</code>.
 
- +------------------+--------------+------+-----+---------+-------+
- | Field            | Type         | Null | Key | Default | Extra |
- +------------------+--------------+------+-----+---------+-------+
- | req_count        | int(11)      | YES  |     | NULL    |       |
- | req_per_sec      | float        | YES  |     | NULL    |       |
- | req_time_total   | float        | YES  |     | NULL    |       |
- | req_time_percent | float        | YES  |     | NULL    |       |
- | req_time_per_sec | float        | YES  |     | NULL    |       |
- | ru_utime_total   | float        | YES  |     | NULL    |       |
- | ru_utime_percent | float        | YES  |     | NULL    |       |
- | ru_utime_per_sec | float        | YES  |     | NULL    |       |
- | ru_stime_total   | float        | YES  |     | NULL    |       |
- | ru_stime_percent | float        | YES  |     | NULL    |       |
- | ru_stime_per_sec | float        | YES  |     | NULL    |       |
- | traffic_total    | float        | YES  |     | NULL    |       |
- | traffic_percent  | float        | YES  |     | NULL    |       |
- | traffic_per_sec  | float        | YES  |     | NULL    |       |
- | hostname         | varchar(16)  | YES  |     | NULL    |       |
- | server_name      | varchar(64)  | YES  |     | NULL    |       |
- | script_name      | varchar(128) | YES  |     | NULL    |       |
- +------------------+--------------+------+-----+---------+-------+
+ +--------------------------+--------------+------+-----+---------+-------+
+ | Field                    | Type         | Null | Key | Default | Extra |
+ +--------------------------+--------------+------+-----+---------+-------+
+ | req_count                | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec              | float        | YES  |     | NULL    |       |
+ | req_time_total           | float        | YES  |     | NULL    |       |
+ | req_time_percent         | float        | YES  |     | NULL    |       |
+ | req_time_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_utime_total           | float        | YES  |     | NULL    |       |
+ | ru_utime_percent         | float        | YES  |     | NULL    |       |
+ | ru_utime_per_sec         | float        | YES  |     | NULL    |       |
+ | ru_stime_total           | float        | YES  |     | NULL    |       |
+ | ru_stime_percent         | float        | YES  |     | NULL    |       |
+ | ru_stime_per_sec         | float        | YES  |     | NULL    |       |
+ | traffic_total            | float        | YES  |     | NULL    |       |
+ | traffic_percent          | float        | YES  |     | NULL    |       |
+ | traffic_per_sec          | float        | YES  |     | NULL    |       |
+ | hostname                 | varchar(32)  | YES  |     | NULL    |       |
+ | server_name              | varchar(64)  | YES  |     | NULL    |       |
+ | script_name              | varchar(128) | YES  |     | NULL    |       |
+ | memory_footprint_total   | float        | YES  |     | NULL    |       |
+ | memory_footprint_percent | float        | YES  |     | NULL    |       |
+ | req_time_median          | float        | YES  |     | NULL    |       |
+ | index_value              | varchar(256) | YES  |     | NULL    |       |
+ +--------------------------+--------------+------+-----+---------+-------+
 
 ==Tag reports==
 
@@ -222,16 +316,18 @@ There are also two (this seems to be a kind of magic number ...) types of tag re
 
 Timer data grouped by the value of the specified tag.
 
- +-------------+-------------+------+-----+---------+-------+
- | Field       | Type        | Null | Key | Default | Extra |
- +-------------+-------------+------+-----+---------+-------+
- | tag_value   | varchar(32) | YES  |     | NULL    |       |
- | req_count   | int(11)     | YES  |     | NULL    |       |
- | req_per_sec | float       | YES  |     | NULL    |       |
- | hit_count   | int(11)     | YES  |     | NULL    |       |
- | hit_per_sec | float       | YES  |     | NULL    |       |
- | timer_value | float       | YES  |     | NULL    |       |
- +-------------+-------------+------+-----+---------+-------+
+ +--------------+--------------+------+-----+---------+-------+
+ | Field        | Type         | Null | Key | Default | Extra |
+ +--------------+--------------+------+-----+---------+-------+
+ | tag_value    | varchar(64)  | YES  |     | NULL    |       |
+ | req_count    | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec  | float        | YES  |     | NULL    |       |
+ | hit_count    | int(11)      | YES  |     | NULL    |       |
+ | hit_per_sec  | float        | YES  |     | NULL    |       |
+ | timer_value  | float        | YES  |     | NULL    |       |
+ | timer_median | float        | YES  |     | NULL    |       |
+ | index_value  | varchar(256) | NO   |     | NULL    |       |
+ +--------------+--------------+------+-----+---------+-------+
 
 You can create custom tag_info table using the following syntax:
 <source lang="mysql">
@@ -241,13 +337,11 @@ You can create custom tag_info table using the following syntax:
    `req_per_sec` float DEFAULT NULL,
    `hit_count` int(11) DEFAULT NULL,
    `hit_per_sec` float DEFAULT NULL,
-   `timer_value` float DEFAULT NULL
+   `timer_value` float DEFAULT NULL,
+   `timer_median` float DEFAULT NULL
+   `index_value` VARCHAR(256) DEFAULT NULL
  ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tag_info:foo'
 </source>
-
-You can choose any name for the table, only "COMMENT" and "ENGINE" matter.<br>
-
-{{note|<b>DO NOT</b> change the order of the fields! It's hardcoded!}}
 
 <code>foo</code> is the name of the tag.<br>
 <code>req_count</code> is the number of unique requests where a timer with this tag was found.<br>
