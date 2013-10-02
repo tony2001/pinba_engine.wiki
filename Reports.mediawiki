@@ -91,9 +91,19 @@ CREATE TABLE `example_histogram` (
 	KEY `index_value` (`index_value`(85))
 ) ENGINE=PINBA COMMENT='hv.%TABLE_COMMENT%';
 </source>
+Replace <code>%TABLE_COMMENT%</code> with all the parameters of the parent report.<br>
 
-Replace <code>%TABLE_COMMENT%</code> with all the parameters of the parent report.
+After that use the following request to list all histogram entries of a specified report entry:
+<source lang="mysql">
+ SELECT
+       *
+   FROM
+       example_histogram
+  WHERE
+       index_value="%INDEX_VALUE%"
+</source>
 
+Use index value from the appropriate record in the report (notice that all the reports now have <code>index_value</code> column).<br>
 
 By default histograms have a maximum value size equal to the value of <code>pinba_histogram_max_time</code> variable in my.cnf (10 seconds by default).
 You might want to set a custom value (1 sec in this example) for a report by adding <code>histogram_max_time</code> condition to the report this way:
@@ -368,7 +378,7 @@ Timer data grouped by the value of the specified tag.
 You can create custom tag_info table using the following syntax:
 <source lang="mysql">
  CREATE TABLE `tag_info_foo` (
-   `tag_value` varchar(32) DEFAULT NULL,
+   `tag_value` varchar(64) DEFAULT NULL,
    `req_count` int(11) DEFAULT NULL,
    `req_per_sec` float DEFAULT NULL,
    `hit_count` int(11) DEFAULT NULL,
@@ -385,13 +395,13 @@ You can create custom tag_info table using the following syntax:
 
 ===tag info by 2 tags===
 
-Timer data grouped by the value of the specified tag.
+Timer data grouped by the values of 2 tags.
 
  +------------------+--------------+------+-----+---------+-------+
  | Field            | Type         | Null | Key | Default | Extra |
  +------------------+--------------+------+-----+---------+-------+
- | first_tag_value  | varchar(32)  | YES  |     | NULL    |       |
- | second_tag_value | varchar(32)  | YES  |     | NULL    |       |
+ | first_tag_value  | varchar(64)  | YES  |     | NULL    |       |
+ | second_tag_value | varchar(64)  | YES  |     | NULL    |       |
  | req_count        | int(11)      | YES  |     | NULL    |       |
  | req_per_sec      | float        | YES  |     | NULL    |       |
  | hit_count        | int(11)      | YES  |     | NULL    |       |
@@ -400,11 +410,11 @@ Timer data grouped by the value of the specified tag.
  | timer_median     | float        | YES  |     | NULL    |       |
  | index_value      | varchar(256) | YES  |     | NULL    |       |
  +------------------+--------------+------+-----+---------+-------+
-You can create custom tag_info2 table using the following syntax:
+You can create custom tag2_info table using the following syntax:
 <source lang="mysql">
  CREATE TABLE `tag_info_foo_bar` (
-  `foo_value` varchar(32) DEFAULT NULL,
-  `bar_value` varchar(32) DEFAULT NULL,
+  `foo_value` varchar(64) DEFAULT NULL,
+  `bar_value` varchar(64) DEFAULT NULL,
   `req_count` int(11) DEFAULT NULL,
   `req_per_sec` float DEFAULT NULL,
   `hit_count` int(11) DEFAULT NULL,
@@ -416,6 +426,44 @@ You can create custom tag_info2 table using the following syntax:
 </source>
 
 <code>foo</code> is the name of the first tag. <code>bar</code> is the name of the second tag.
+
+===tag info by N tags===
+
+Timer data grouped by the values of an arbitrary number of tags.
+
+ +------------------+--------------+------+-----+---------+-------+
+ | Field            | Type         | Null | Key | Default | Extra |
+ +------------------+--------------+------+-----+---------+-------+
+ | first_tag_value  | varchar(64)  | YES  |     | NULL    |       |
+ | second_tag_value | varchar(64)  | YES  |     | NULL    |       |
+ ...
+ | N_tag_value      | varchar(64)  | YES  |     | NULL    |       |
+ | req_count        | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec      | float        | YES  |     | NULL    |       |
+ | hit_count        | int(11)      | YES  |     | NULL    |       |
+ | hit_per_sec      | float        | YES  |     | NULL    |       |
+ | timer_value      | float        | YES  |     | NULL    |       |
+ | timer_median     | float        | YES  |     | NULL    |       |
+ | index_value      | varchar(256) | YES  |     | NULL    |       |
+ +------------------+--------------+------+-----+---------+-------+
+
+You can create custom tagN_info table for 5 tags using the following syntax:
+<source lang="mysql">
+ CREATE TABLE `tag_info_foo_bar_zeta_teta_omega` (
+  `foo_value` varchar(64) DEFAULT NULL,
+  `bar_value` varchar(64) DEFAULT NULL,
+  `zeta_value` varchar(64) DEFAULT NULL,
+  `teta_value` varchar(64) DEFAULT NULL,
+  `omega_value` varchar(64) DEFAULT NULL,
+  `req_count` int(11) DEFAULT NULL,
+  `req_per_sec` float DEFAULT NULL,
+  `hit_count` int(11) DEFAULT NULL,
+  `hit_per_sec` float DEFAULT NULL,
+  `timer_value` float DEFAULT NULL,
+  `timer_median` float DEFAULT NULL,
+  `index_value` VARCHAR(256) DEFAULT NULL
+ ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tagN_info:foo,bar,zeta,teta,omega'
+</source>
 
 ===tag report with grouping by script name and tag value===
 
@@ -439,7 +487,7 @@ Table structure:
 <source lang="mysql">
  CREATE TABLE `tag_report_foo` (
   `script_name` varchar(128) DEFAULT NULL,
-  `tag_value` varchar(32) DEFAULT NULL,
+  `tag_value` varchar(64) DEFAULT NULL,
   `req_count` int(11) DEFAULT NULL,
   `req_per_sec` float DEFAULT NULL,
   `hit_count` int(11) DEFAULT NULL,
@@ -522,3 +570,41 @@ Table structure:
  ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tag2_report:foo,bar'
 </source>
 
+===tag report with grouping by script name and N tags===
+
+Timer data grouped by script name and values of an arbitrary number of tags. 
+
+Table structure:
+ +--------------+--------------+------+-----+---------+-------+
+ | Field        | Type         | Null | Key | Default | Extra |
+ +--------------+--------------+------+-----+---------+-------+
+ | script_name  | varchar(128) | YES  |     | NULL    |       |
+ | tag1_value   | varchar(64)  | YES  |     | NULL    |       |
+ | tag2_value   | varchar(64)  | YES  |     | NULL    |       |
+ ...
+ | tagN_value   | varchar(64)  | YES  |     | NULL    |       |
+ | req_count    | int(11)      | YES  |     | NULL    |       |
+ | req_per_sec  | float        | YES  |     | NULL    |       |
+ | hit_count    | int(11)      | YES  |     | NULL    |       |
+ | hit_per_sec  | float        | YES  |     | NULL    |       |
+ | timer_value  | float        | YES  |     | NULL    |       |
+ | timer_median | float        | YES  |     | NULL    |       |
+ | index_value  | varchar(256) | YES  |     | NULL    |       |
+ +--------------+--------------+------+-----+---------+-------+
+
+<source lang="mysql">
+ CREATE TABLE `tag_report_foo_bar` (
+  `script_name` varchar(128) DEFAULT NULL,
+  `tag1_value` varchar(64) DEFAULT NULL,
+  `tag2_value` varchar(64) DEFAULT NULL,
+  ...
+  `tagN_value` varchar(64) DEFAULT NULL,
+  `req_count` int(11) DEFAULT NULL,
+  `req_per_sec` float DEFAULT NULL,
+  `hit_count` int(11) DEFAULT NULL,
+  `hit_per_sec` float DEFAULT NULL,
+  `timer_value` float DEFAULT NULL,
+  `timer_median` float DEFAULT NULL,
+  `index_value` VARCHAR(256) DEFAULT NULL
+ ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tagN_report:foo,bar,..,..,last'
+</source>
