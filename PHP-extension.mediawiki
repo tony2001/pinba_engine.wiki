@@ -14,7 +14,7 @@ There are several basic design objects you need to understand:
 * ''timer'' - user can set marks to measure time it takes to execute some parts of the code. This is done using timers. Each request might have an unlimited number of timers (*). 
 * ''tag'' - tags and their values are used to describe timers, so that you could group them afterwards. Each timer might have an unlimited number of tags (*).
 
-{{note|The resulting protobuf packet still has to fit into UDP packet, so there is a limit.}}
+There are also [https://github.com/misterion/pinba-phpdoc PHPDoc helpers for Pinba].
 
 '''Example''':
 
