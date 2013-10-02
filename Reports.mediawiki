@@ -49,7 +49,7 @@ info report including data only from the requests from Chrome browser that took 
  COMMENT='info::tag.browser=chrome,min_time=0.1:75,95'
 
 Of course, in order to see these percentiles you also have to add two new fields when creating the table: 
-<code>
+<source lang="mysql">
 CREATE TABLE `info_01_browser_chrome_75_95` (
 	`req_count` int(11) DEFAULT NULL,
 	`time_total` float DEFAULT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE `info_01_browser_chrome_75_95` (
 	`p75` float DEFAULT NULL,
 	`p95` float DEFAULT NULL
 ) ENGINE=PINBA COMMENT='info::tag.browser=chrome,min_time=0.1:75,95';
-</code>
+</source>
 
 Request tags, conditions and percentiles can be freely combined.
 
