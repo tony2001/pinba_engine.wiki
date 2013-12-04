@@ -32,6 +32,8 @@ info report including data only from the requests that took more than 0.5 sec, b
 
 ===Request tags===
 
+''''Available since version 1.1.0.''''
+
 Request tags are used to differentiate requests of different types. A request my have an arbitrary number of tags.
 
 Example:<br>
@@ -43,6 +45,8 @@ info report including data only from the requests from Chrome browser that took 
 of course, for this to work you need to set 'browser' tag to 'chrome' in the script (using pinba_tag_set() for PHP).
 
 ===Percentiles===
+
+''''Available since version 1.1.0.''''
 
 Percentiles are additional fields that you may add to the reports. 
 Median is the 50th percentile and it's hardcoded in all reports, but if you want to add other percentiles, use the syntax described below.
@@ -74,6 +78,8 @@ CREATE TABLE `info_01_browser_chrome_75_95` (
 Request tags, conditions and percentiles can be freely combined.
 
 ===Histograms===
+
+''''Available since version 1.1.0.''''
 
 Histogram is a special kind of report that helps to dive a bit deeper than usual reports allow.
 Each report is an array of data, where each element in turn contains a so-called an array of values representing something similar to histogram used in modern DSLRs. This array has 512 elements and at the moment this number cannot be changed in userspace.
@@ -429,6 +435,8 @@ You can create custom tag2_info table using the following syntax:
 
 ===tag info by N tags===
 
+''''Available since version 1.1.0.''''
+
 Timer data grouped by the values of an arbitrary number of tags.
 
  +------------------+--------------+------+-----+---------+-------+
@@ -571,6 +579,8 @@ Table structure:
 </source>
 
 ===tag report with grouping by script name and N tags===
+
+''''Available since version 1.1.0.''''
 
 Timer data grouped by script name and values of an arbitrary number of tags. 
 
