@@ -63,6 +63,11 @@ Examples:
   [2001:db8::c0:ffee]:30002
   [example.com]:30002
 
+===pinba.auto_flush===
+
+"pinba.auto_flush" is used to prevent Pinba from sending stats packet at the end of the request.<br>
+This option is <i>On</i> by default.
+
 ==Functions==
 
 ===pinba_timer_start()===
