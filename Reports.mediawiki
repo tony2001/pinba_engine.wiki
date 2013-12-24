@@ -25,10 +25,10 @@ At the moment all reports support the following conditions:
 
 Examples:<br>
 info report including data only from the requests that took more than 0.5 sec
- COMMENT='info::min_time=0.1'
+ COMMENT='info::min_time=0.5'
 
 info report including data only from the requests that took more than 0.5 sec, but less than 1 sec:
- COMMENT='info::min_time=0.1,max_time=1'
+ COMMENT='info::min_time=0.5,max_time=1'
 
 ===Request tags===
 
@@ -150,7 +150,7 @@ SELECT
   MAX(timestamp) - MIN(timestamp) as time_interval,  
   SUM(doc_size) as kbytes_total,
   SUM(memory_footprint) as memory_footprint,
-  MEDIAN(req_time) as req_time_median
+  MEDIAN(req_time_median) as req_time_median
 FROM request
 </source>
 
