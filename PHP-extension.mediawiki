@@ -63,17 +63,29 @@ Examples:
   [2001:db8::c0:ffee]:30002
   [example.com]:30002
 
+===pinba.auto_flush===
+
+"pinba.auto_flush" is used to prevent Pinba from sending stats packet at the end of the request.<br>
+This option is <i>On</i> by default.<br>
+Available since version 1.2.0.
+
 ==Functions==
 
 ===pinba_timer_start()===
 <pre>
 resource pinba_timer_start(array tags[, array data])
 </pre>
+
+Since version 1.2.0:
+<pre>
+resource pinba_timer_start(array tags[[, array data], int hit_count])
+</pre>
 Creates and starts new timer.
 
 Parameters:<br>
 ''tags'' - an array of tags and their values in the form of "tag" => "value". Cannot contain numeric indexes for obvious reasons.<br>
 ''data'' - optional array with user data, ''not'' sent to the server.
+"hit_count" - optional hit_count parameter, set to 1 be default. Available since version 1.2.0.
 
 Return values:<br>
 Always returns new timer resource.
