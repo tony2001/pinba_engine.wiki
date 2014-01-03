@@ -199,11 +199,20 @@ Output example:
    NULL
  }
 </pre>
+
 ===pinba_timers_stop()===
 <pre>
 bool pinba_timers_stop(void)
 </pre>
 Stops all running timers.
+
+===pinba_timers_get([int flag = PINBA_ONLY_STOPPED_TIMERS])===
+<pre>
+array pinba_timers_get(void)
+</pre>
+Get all timers info.
+
+Available since: 1.1.0
 
 ===pinba_get_info()===
 <pre>
@@ -306,7 +315,7 @@ Set custom hostname instead of the result of ''gethostname()'' used by default.<
 
 ===pinba_flush()===
 <pre>
-void pinba_flush([string script_name][, int flags])
+void pinba_flush([string script_name][, int flags = PINBA_FLUSH_ONLY_STOPPED_TIMERS])
 </pre>
 Useful when you need to send request data to the server immediately (for long running scripts).<br>
 You can use optional argument ''script_name'' to set custom script name.
