@@ -206,9 +206,9 @@ bool pinba_timers_stop(void)
 </pre>
 Stops all running timers.
 
-===pinba_timers_get([int flag = PINBA_ONLY_STOPPED_TIMERS])===
+===pinba_timers_get()===
 <pre>
-array pinba_timers_get(void)
+array pinba_timers_get([int flag = PINBA_ONLY_STOPPED_TIMERS])
 </pre>
 Get all timers info.
 
