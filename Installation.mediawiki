@@ -18,7 +18,8 @@ Pinba versions < 1.1.0 also required this library:
 
 ==Building Pinba engine==
 
-Unpack the Pinba engine archive and start the good old configure & make procedure:
+Unpack the Pinba engine archive and start the good old configure & make procedure.
+If there's no ./configure script, run ./buildconf.sh to create it.
 
  # ./configure \
        --with-mysql=/path/to/the/sources/of/mysql-5.1 \
