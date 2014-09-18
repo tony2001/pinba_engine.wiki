@@ -3,7 +3,7 @@
 Stores all the request data.<br> 
 The table is a cyclic buffer of a certain size, so IDs are reused when the end of the buffer is reached.<br>
 <code>doc_size</code> and <code>mem_peak_usage</code> fields are in Kilobytes.
-
+<code>
  +----------------+--------------+------+-----+---------+-------+
  | Field          | Type         | Null | Key | Default | Extra |
  +----------------+--------------+------+-----+---------+-------+
@@ -18,10 +18,13 @@ The table is a cyclic buffer of a certain size, so IDs are reused when the end o
  | ru_utime       | float        | YES  |     | NULL    |       |
  | ru_stime       | float        | YES  |     | NULL    |       |
  | timers_cnt     | int(11)      | YES  |     | NULL    |       |
+ | status           | int(11)       | YES  |     | NULL    |       |
+ | memory_footprint | float         | YES  |     | NULL    |       |
+ | schema           | varchar(16)   | YES  |     | NULL    |       |
+ | tags_cnt         | int(11)       | YES  |     | NULL    |       |
+ | tags             | varchar(1024) | YES  |     | NULL    |       |
  +----------------+--------------+------+-----+---------+-------+
-
-
-{{Note|1=You can clean all the data in Pinba with "'''DELETE FROM request'''".}}
+</code>
 
 ===timer table===
 
