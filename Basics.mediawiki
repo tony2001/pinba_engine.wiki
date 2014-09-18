@@ -31,6 +31,10 @@ Each PHP script sends the following data at the request shutdown:
 * float ru_utime - resource usage (user)
 * float ru_stime - resource usage (system)
 * array timers - array of timers (optional)
+* int status - HTTP status of the current request
+* int memory_footprint - the size of the process processing the request
+* string schema - HTTP or HTTPS (if possible to detect it), NULL by default
+* array tags - request tags, useful for filtering different kind of requests 
 
 =Timers=
 
