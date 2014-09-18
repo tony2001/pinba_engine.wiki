@@ -3,28 +3,26 @@
 Stores all the request data.<br> 
 The table is a cyclic buffer of a certain size, so IDs are reused when the end of the buffer is reached.<br>
 <code>doc_size</code> and <code>mem_peak_usage</code> fields are in Kilobytes.
-<code>
- +----------------+--------------+------+-----+---------+-------+
- | Field          | Type         | Null | Key | Default | Extra |
- +----------------+--------------+------+-----+---------+-------+
- | id             | int(11)      | NO   | PRI | 0       |       |
- | hostname       | varchar(16)  | YES  |     | NULL    |       |
- | req_count      | int(11)      | YES  |     | NULL    |       |
- | server_name    | varchar(64)  | YES  |     | NULL    |       |
- | script_name    | varchar(128) | YES  |     | NULL    |       |
- | doc_size       | float        | YES  |     | NULL    |       |
- | mem_peak_usage | float        | YES  |     | NULL    |       |
- | req_time       | float        | YES  |     | NULL    |       |
- | ru_utime       | float        | YES  |     | NULL    |       |
- | ru_stime       | float        | YES  |     | NULL    |       |
- | timers_cnt     | int(11)      | YES  |     | NULL    |       |
+ +------------------+---------------+------+-----+---------+-------+
+ | Field            | Type          | Null | Key | Default | Extra |
+ +------------------+---------------+------+-----+---------+-------+
+ | id               | int(11)       | NO   | PRI | 0       |       |
+ | hostname         | varchar(32)   | YES  |     | NULL    |       |
+ | req_count        | int(11)       | YES  |     | NULL    |       |
+ | server_name      | varchar(64)   | YES  |     | NULL    |       |
+ | script_name      | varchar(128)  | YES  |     | NULL    |       |
+ | doc_size         | float         | YES  |     | NULL    |       |
+ | mem_peak_usage   | float         | YES  |     | NULL    |       |
+ | req_time         | float         | YES  |     | NULL    |       |
+ | ru_utime         | float         | YES  |     | NULL    |       |
+ | ru_stime         | float         | YES  |     | NULL    |       |
+ | timers_cnt       | int(11)       | YES  |     | NULL    |       |
  | status           | int(11)       | YES  |     | NULL    |       |
  | memory_footprint | float         | YES  |     | NULL    |       |
  | schema           | varchar(16)   | YES  |     | NULL    |       |
  | tags_cnt         | int(11)       | YES  |     | NULL    |       |
  | tags             | varchar(1024) | YES  |     | NULL    |       |
- +----------------+--------------+------+-----+---------+-------+
-</code>
+ +------------------+---------------+------+-----+---------+-------+
 
 ===timer table===
 
