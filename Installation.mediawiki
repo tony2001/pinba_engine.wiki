@@ -39,6 +39,26 @@ For Pinba versions < 1.1.0 use this line:
 
 The ''--libdir'' option is required in order to get the library installed into the correct directory (but you can always put the lib there manually). Usually the path looks like ''[MySQL install prefix]/lib/mysql/plugin'', so if you've installed MySQL using ''/usr/local/mysql'' prefix, the path should be ''/usr/local/mysql/lib/mysql/plugin''.
 
+===Some OSX-specific hints===
+
+Run the following in your terminal (you can use --HEAD to install with newest code):
+
+```sh
+brew tap in2pire/pinba
+```
+
+Then if you are using mysql, run:
+
+```sh
+brew install mysql-engine-pinba
+```
+
+Or if you are using percona-server, run:
+
+```sh
+brew install percona-engine-pinba
+```
+
 ===Some Ubuntu-specific hints===
 
 (c) Max Romanovsky
@@ -89,3 +109,5 @@ In order to build Pinba extension you need PHP -devel package installed, which i
 You might want to add ''--with-php-config=/path/to/php-config'' if ''php-config'' script is not in your ''PATH''.
 
 Don't forget to add pinba.so to your php.ini and enable Pinba using ''pinba.enabled=1'', see [[PHP extension|PHP extension]] for more details.
+
+For OSX users, you can use homebrew to tap in2pire/pinba and install PHP extension. For more information, visit https://github.com/in2pire/homebrew-pinba
