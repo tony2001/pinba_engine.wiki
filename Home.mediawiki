@@ -6,6 +6,7 @@
 * [https://github.com/tony2001/pinba_engine/wiki/Installation Installation]
 ** [https://github.com/tony2001/pinba_engine/wiki/Installation#wiki-Installation_requirements Installation requirements]
 ** [https://github.com/tony2001/pinba_engine/wiki/Installation#wiki-Building_Pinba_engine Building Pinba engine]
+*** [https://github.com/tony2001/pinba_engine/wiki/Installation#wiki-Some_OSXspecific_hints Some OSX-specific hints]
 *** [https://github.com/tony2001/pinba_engine/wiki/Installation#wiki-Some_Ubuntuspecific_hints Some Ubuntu-specific hints]
 ** [https://github.com/tony2001/pinba_engine/wiki/Installation#wiki-Pinba_engine_installation Engine installation]
 ** [https://github.com/tony2001/pinba_engine/wiki/Installation#wiki-Pinba_extension_installation PHP extension installation]
