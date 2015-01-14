@@ -80,7 +80,7 @@ These instructions apply to standard mysql-server installation from packages.
 2. Download MySQL sources to some dir: `cd /some/dir && apt-get source mysql-server`.<br>
 3. Run `mysqlbug` and copy string with `.configure` options.<br>
 4. Run `./configure <this options> && cd include && make`.<br>
-5. Process to steps described in [http://pinba.org/wiki/Installation#Building_Pinba_engine Official Manual].<br>
+5. Process to steps described in [https://github.com/tony2001/pinba_engine/wiki/Installation#building-pinba-engine Official Manual].<br>
 
 ==Pinba engine installation==
 
