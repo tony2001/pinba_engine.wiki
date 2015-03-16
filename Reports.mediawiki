@@ -377,6 +377,8 @@ Timer data grouped by the value of the specified tag.
  | hit_per_sec  | float        | YES  |     | NULL    |       |
  | timer_value  | float        | YES  |     | NULL    |       |
  | timer_median | float        | YES  |     | NULL    |       |
+ | ru_utime_value | float        | YES  |     | NULL    |       |
+ | ru_stime_value | float        | YES  |     | NULL    |       |
  | index_value  | varchar(256) | YES  |     | NULL    |       |
  +--------------+--------------+------+-----+---------+-------+
 
@@ -390,6 +392,8 @@ You can create custom tag_info table using the following syntax:
    `hit_per_sec` float DEFAULT NULL,
    `timer_value` float DEFAULT NULL,
    `timer_median` float DEFAULT NULL,
+   `ru_utime_value` float DEFAULT NULL,
+   `ru_stime_value` float DEFAULT NULL,
    `index_value` VARCHAR(256) DEFAULT NULL
  ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tag_info:foo'
 </source>
@@ -413,6 +417,8 @@ Timer data grouped by the values of 2 tags.
  | hit_per_sec      | float        | YES  |     | NULL    |       |
  | timer_value      | float        | YES  |     | NULL    |       |
  | timer_median     | float        | YES  |     | NULL    |       |
+ | ru_utime_value | float        | YES  |     | NULL    |       |
+ | ru_stime_value | float        | YES  |     | NULL    |       |
  | index_value      | varchar(256) | YES  |     | NULL    |       |
  +------------------+--------------+------+-----+---------+-------+
 You can create custom tag2_info table using the following syntax:
@@ -426,6 +432,8 @@ You can create custom tag2_info table using the following syntax:
   `hit_per_sec` float DEFAULT NULL,
   `timer_value` float DEFAULT NULL,
   `timer_median` float DEFAULT NULL,
+  `ru_utime_value` float DEFAULT NULL,
+  `ru_stime_value` float DEFAULT NULL,
   `index_value` VARCHAR(256) DEFAULT NULL
  ) ENGINE=PINBA DEFAULT CHARSET=latin1 COMMENT='tag2_info:foo,bar'
 </source>
