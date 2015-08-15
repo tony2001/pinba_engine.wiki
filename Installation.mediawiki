@@ -61,27 +61,20 @@ brew install percona-engine-pinba
 
 ===Some Ubuntu-specific hints===
 
-(c) Max Romanovsky
+(c) Max Romanovsky updated by Eugene Klimov (see [https://gist.github.com/Slach/d61acbd153ea6d3e6c2b])
 
 These instructions apply to standard mysql-server installation from packages.
 
 1. Download and install these packages:
-* libprotobuf-dev
-* libprotobuf-lite7
-* libprotobuf7
-* protobuf-compiler
-* libjudydebian1
-* libevent-dev
-* libevent-2.0-5
-* libevent-core-2.0-5
-* libevent-extra-2.0-5
-* libevent-openssl-2.0-5
-* libevent-pthreads-2.0-5
-2. Download MySQL sources to some dir: `cd /some/dir && apt-get source mysql-server`.<br>
-3. Run `mysqlbug` and copy string with `.configure` options.<br>
-4. Run `./configure <this options> && cd include && make`.<br>
+<pre>
+apt-get install -y git libncurses5-dev libprotobuf-dev libjemalloc-dev libjemalloc1 libjudy-dev libjudydebian1 protobuf-compiler automake autoconf libprotobuf-lite9 libevent-dev libevent-2.0-5 libevent-core-2.0-5 libevent-core-2.0-5 libevent-extra-2.0-5 libevent-openssl-2.0-5 libevent-pthreads-2.0-5 libboost-all-dev cmake
+</pre>
+
+2. Download MySQL sources to some dir: `cd /opt/mysql-source && apt-get source mysql-server-5.x`.<br>
+3. Run `cmake /opt/mysql-source/mysql-server-5.x-5.x.x/`.<br>
 5. Process to steps described in [https://github.com/tony2001/pinba_engine/wiki/Installation#building-pinba-engine Official Manual].<br>
 
+see 
 ==Pinba engine installation==
 
 After you've installed the plugin into the correct plugin directory, you need to enable it in MySQL.<br>
