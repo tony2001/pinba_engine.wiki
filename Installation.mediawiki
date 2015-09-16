@@ -105,4 +105,4 @@ Don't forget to add pinba.so to your php.ini and enable Pinba using ''pinba.enab
 
 For OSX users using Homebrew, there are two ways:
 * you can use homebrew to tap in2pire/pinba and install PHP extension. For more information, visit https://github.com/in2pire/homebrew-pinba
-* or you can execute "brew install php<version>-pinba", where php<version> matches the installed PHP version — php53, php54, php55 or php56.
+* or you can execute "brew install php*version*-pinba", where php*version* matches the installed PHP version — php53, php54, php55 or php56.
