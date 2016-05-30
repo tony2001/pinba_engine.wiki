@@ -1,5 +1,3 @@
-=Docker=
-
 Docker is a virtualization software used to run pre-built software images. Docker image contains a fully-operable OS, which you can modify without affecting your host OS.
 
 =Running Pinba in Docker container=
