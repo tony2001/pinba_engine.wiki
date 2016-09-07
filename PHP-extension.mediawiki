@@ -324,3 +324,94 @@ You can use optional argument ''script_name'' to set custom script name.
 Possible values (it's a bitmask, so you can add the constants):
 *''PINBA_FLUSH_ONLY_STOPPED_TIMERS'' - flush only stopped timers (by default all existing timers are stopped and flushed) - available since v. 1.0.0.
 *''PINBA_FLUSH_RESET_DATA'' - reset common request data - available since version 1.1.0.
+
+==PinbaClient class==
+
+PinbaClient class provides simple interface that allows you to construct arbitrary Pinba data packets in PHP.
+
+===PinbaClient::__construct()===
+<pre>
+PinbaClient PinbaClient::__construct(array servers[, int flags])
+</pre>
+
+Creates and returns new PinbaClient object.
+
+''servers'' - array of strings of hostnames, 'hostname:port' strings or IPv6 hostnames.
+''flags'' - optional flags. ATM the only flag available is PINBA_AUTO_FLUSH.
+
+===PinbaClient::setHostname()===
+<pre>
+bool PinbaClient::setHostname(string hostname)
+</pre>
+
+Set hostname field in the data packet.
+
+===PinbaClient::setServername()===
+<pre>
+bool PinbaClient::setServername(string server_name)
+</pre>
+
+Set server_name field in the data packet.
+
+===PinbaClient::setServername()===
+<pre>
+bool PinbaClient::setServername(string server_name)
+</pre>
+
+Set server_name field in the data packet.
+
+===PinbaClient::setScriptname()===
+<pre>
+bool PinbaClient::setScriptname(string script_name)
+</pre>
+
+Set script_name field in the data packet.
+
+===PinbaClient::setSchema()===
+<pre>
+bool PinbaClient::setSchema(string schema)
+</pre>
+
+Set schema field in the data packet.
+
+===PinbaClient::setRequestCount()===
+<pre>
+bool PinbaClient::setRequestCount(int request_count)
+</pre>
+
+Set req_count field in the data packet. Provided value cannot be less than zero.
+
+===PinbaClient::setMemoryFootprint()===
+<pre>
+bool PinbaClient::setMemoryFootprint(int memory_footprint)
+</pre>
+
+Set memory_footprint field in the data packet. Provided value cannot be less than zero.
+
+===PinbaClient::setMemoryPeak()===
+<pre>
+bool PinbaClient::setMemoryPeak(int memory_peak)
+</pre>
+
+Set memory_peak field in the data packet. Provided value cannot be less than zero.
+
+===PinbaClient::setDocumentSize()===
+<pre>
+bool PinbaClient::setDocumentSize(int document_size)
+</pre>
+
+Set document_size field in the data packet. Provided value cannot be less than zero.
+
+===PinbaClient::setStatus()===
+<pre>
+bool PinbaClient::setStatus(int status)
+</pre>
+
+Set status field in the data packet. Provided value cannot be less than zero.
+
+===PinbaClient::setRequestTime()===
+<pre>
+bool PinbaClient::setRequestTime(double request_time)
+</pre>
+
+Set request_time field in the data packet. Provided value cannot be less than zero.
