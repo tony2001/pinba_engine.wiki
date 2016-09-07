@@ -336,8 +336,15 @@ PinbaClient PinbaClient::__construct(array servers[, int flags])
 
 Creates and returns new PinbaClient object.
 
-''servers'' - array of strings of hostnames, 'hostname:port' strings or IPv6 hostnames.
-''flags'' - optional flags. ATM the only flag available is PINBA_AUTO_FLUSH.
+Parameters:<br>
+''servers'' - array of strings of hostnames, 'hostname:port' strings or IPv6 hostnames.<br>
+''flags'' - optional flags, bitmask.
+
+Possible flags:<br>
+*''PINBA_FLUSH_ONLY_STOPPED_TIMERS'' - flush only stopped timers
+*''PINBA_FLUSH_RESET_DATA'' - reset request data
+*''PINBA_AUTO_FLUSH'' - send data automatically when the object is destroyed
+
 
 ===PinbaClient::setHostname()===
 <pre>
@@ -411,7 +418,76 @@ Set status field in the data packet. Provided value cannot be less than zero.
 
 ===PinbaClient::setRequestTime()===
 <pre>
-bool PinbaClient::setRequestTime(double request_time)
+bool PinbaClient::setRequestTime(float request_time)
 </pre>
 
 Set request_time field in the data packet. Provided value cannot be less than zero.
+
+===PinbaClient::setRusage()===
+<pre>
+bool PinbaClient::setRusage(array rusage)
+</pre>
+
+Set rusage values. This method accepts an array of exactly two numeric values in the following order:
+# ru_utime
+# ru_stime
+
+===PinbaClient::setTag()===
+<pre>
+bool PinbaClient::setTag(string name, string value)
+</pre>
+
+Set request tag.
+
+Parameters:<br>
+''name'' - name of the request tag<br>
+''value'' - its value
+
+===PinbaClient::setTimer()===
+<pre>
+bool PinbaClient::setTimer(array tags, float value[, array rusage[, int hit_count]])
+</pre>
+
+Creates new timer. If there is a timer with the same tags, it's replaced with the newly created one.
+
+Parameters:<br>
+''tags'' - hash of strings with string indexes, which are used as tag names<br>
+''value'' - timer value, seconds<br>
+''rusage'' - array of two numeric items: ru_utime and ru_stime<br>
+''hit_count'' - timer hit count
+
+===PinbaClient::addTimer()===
+<pre>
+bool PinbaClient::addTimer(array tags, float value[, array rusage[, int hit_count]])
+</pre>
+
+Updates existing timer or creates a new one. If there is a timer with the same tags, we add it and store the sum of the new and the old timers.
+
+Parameters:<br>
+''tags'' - hash of strings with string indexes, which are used as tag names<br>
+''value'' - timer value, seconds<br>
+''rusage'' - array of two numeric items: ru_utime and ru_stime<br>
+''hit_count'' - timer hit count
+
+===PinbaClient::send()===
+<pre>
+bool PinbaClient::send([int flags])
+</pre>
+
+Send the data to the server(s).
+
+Parameters:<br>
+''flags'' - optional flags, bitmask. Override object flags if specified.
+
+Possible flags:<br>
+*''PINBA_FLUSH_ONLY_STOPPED_TIMERS'' - flush only stopped timers
+*''PINBA_FLUSH_RESET_DATA'' - reset request data
+*''PINBA_AUTO_FLUSH'' - send data automatically when the object is destroyed
+
+
+===PinbaClient::getData()===
+<pre>
+bool PinbaClient::getData([int flags])
+</pre>
+
+Returns raw packet data. This is basically a copy of send(), but instead of sending it just returns the data.
