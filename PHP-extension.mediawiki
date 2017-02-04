@@ -85,7 +85,7 @@ Creates and starts new timer.
 Parameters:<br>
 ''tags'' - an array of tags and their values in the form of "tag" => "value". Cannot contain numeric indexes for obvious reasons.<br>
 ''data'' - optional array with user data, ''not'' sent to the server.<br>
-"hit_count" - optional hit_count parameter, set to 1 be default. Available since version 1.2.0.
+''hit_count'' - optional hit_count parameter, set to 1 be default. Available since version 1.2.0.
 
 Return values:<br>
 Always returns new timer resource.
