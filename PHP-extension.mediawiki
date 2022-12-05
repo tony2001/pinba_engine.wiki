@@ -208,9 +208,10 @@ Stops all running timers.
 
 ===pinba_timers_get()===
 <pre>
-array pinba_timers_get([int flag = PINBA_ONLY_STOPPED_TIMERS])
+array pinba_timers_get([int flag = 0])
 </pre>
 Get all timers info.
+flag can be set to PINBA_ONLY_STOPPED_TIMERS if needed
 
 Available since: 1.1.0
 
