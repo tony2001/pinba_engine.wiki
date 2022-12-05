@@ -211,7 +211,9 @@ Stops all running timers.
 array pinba_timers_get([int flag = 0])
 </pre>
 Get all timers info.
-flag can be set to PINBA_ONLY_STOPPED_TIMERS if needed
+
+Parameters:<br>
+''flag'' - can be set to PINBA_ONLY_STOPPED_TIMERS
 
 Available since: 1.1.0
 
