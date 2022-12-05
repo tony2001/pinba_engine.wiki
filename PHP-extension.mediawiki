@@ -315,7 +315,7 @@ Set custom hostname instead of the result of ''gethostname()'' used by default.<
 
 ===pinba_flush()===
 <pre>
-void pinba_flush([string script_name][, int flags = PINBA_FLUSH_ONLY_STOPPED_TIMERS])
+void pinba_flush([string script_name][, int flags = 0])
 </pre>
 Useful when you need to send request data to the server immediately (for long running scripts).<br>
 You can use optional argument ''script_name'' to set custom script name.
