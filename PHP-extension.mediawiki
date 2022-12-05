@@ -363,13 +363,6 @@ bool PinbaClient::setServername(string server_name)
 
 Set server_name field in the data packet.
 
-===PinbaClient::setServername()===
-<pre>
-bool PinbaClient::setServername(string server_name)
-</pre>
-
-Set server_name field in the data packet.
-
 ===PinbaClient::setScriptname()===
 <pre>
 bool PinbaClient::setScriptname(string script_name)
