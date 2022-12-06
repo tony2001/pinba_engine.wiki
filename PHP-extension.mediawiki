@@ -483,7 +483,7 @@ Possible flags:<br>
 
 ===PinbaClient::getData()===
 <pre>
-bool PinbaClient::getData([int flags])
+string PinbaClient::getData([int flags])
 </pre>
 
 Returns raw packet data. This is basically a copy of send(), but instead of sending it just returns the data.
