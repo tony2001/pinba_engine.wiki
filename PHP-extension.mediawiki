@@ -345,7 +345,6 @@ Parameters:<br>
 
 Possible flags:<br>
 *''PINBA_FLUSH_ONLY_STOPPED_TIMERS'' - flush only stopped timers
-*''PINBA_FLUSH_RESET_DATA'' - reset request data
 *''PINBA_AUTO_FLUSH'' - send data automatically when the object is destroyed
 
 
@@ -477,7 +476,6 @@ Parameters:<br>
 
 Possible flags:<br>
 *''PINBA_FLUSH_ONLY_STOPPED_TIMERS'' - flush only stopped timers
-*''PINBA_FLUSH_RESET_DATA'' - reset request data
 *''PINBA_AUTO_FLUSH'' - send data automatically when the object is destroyed
 
 
