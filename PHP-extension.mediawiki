@@ -256,9 +256,9 @@ Set/update request tag.
 
 ===pinba_tag_get()===
 <pre>
-string pinba_tag_get(string tag)
+string|false pinba_tag_get(string tag)
 </pre>
-Get previously set request tag value.
+Get previously set request tag value. False for non-existing tags.
 
 ===pinba_tag_delete()===
 <pre>
