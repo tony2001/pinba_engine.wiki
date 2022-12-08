@@ -144,7 +144,7 @@ Parameters:<br>
 <pre>
 bool pinba_timer_tags_replace(resource timer, array tags)
 </pre>
-Replaces timer tags with the passed ''$tags'' array.<br>
+Replaces timer tags with the passed ''$tags'' array.
 
 Parameters:<br>
 ''timer'' - valid timer resource<br>
@@ -210,10 +210,73 @@ Stops all running timers.
 <pre>
 array pinba_timers_get([int flag = 0])
 </pre>
-Get all timers info.
+Get all timers.
 
 Parameters:<br>
 ''flag'' - can be set to PINBA_ONLY_STOPPED_TIMERS
+
+Available since: 1.1.0
+
+===pinba_hostname_set()===
+<pre>
+bool pinba_hostname_set(string hostname)
+</pre>
+Set custom hostname instead of the result of ''gethostname()'' used by default.
+
+===pinba_request_time_set()===
+<pre>
+bool pinba_request_time_set(float request_time)
+</pre>
+Set custom request time.
+
+===pinba_schema_set()===
+<pre>
+bool pinba_schema_set(string schema)
+</pre>
+Set request schema (HTTP/HTTPS/whatever).
+
+===pinba_script_name_set()===
+<pre>
+bool pinba_script_name_set(string script_name)
+</pre>
+Set custom script name instead of $_SERVER['SCRIPT_NAME'] used by default.<br>
+Useful for those using front controllers, when all requests are served by one PHP script.
+
+===pinba_server_name_set()===
+<pre>
+bool pinba_server_name_set(string server_name)
+</pre>
+Set custom server name instead of $_SERVER['SERVER_NAME'] used by default.
+
+===pinba_tag_set()===
+<pre>
+bool pinba_tag_set(string tag, string value)
+</pre>
+Set/update request tag.
+
+===pinba_tag_get()===
+<pre>
+string pinba_tag_get(string tag)
+</pre>
+Get previously set request tag value.
+
+===pinba_tag_delete()===
+<pre>
+bool pinba_tag_delete(string tag)
+</pre>
+Delete previously set request tag.
+
+===pinba_tags_get()===
+<pre>
+array pinba_tags_get()
+</pre>
+Return an array of all previously set request tags.
+
+===pinba_get_data()===
+<pre>
+string pinba_get_data()
+</pre>
+Returns the raw packet data.
 
 Available since: 1.1.0
 
@@ -261,61 +324,6 @@ Example:
  }
 </pre>
 
-===pinba_schema_set()===
-<pre>
-bool pinba_schema_set(string schema)
-</pre>
-Set request schema (HTTP/HTTPS/whatever).
-
-===pinba_script_name_set()===
-<pre>
-bool pinba_script_name_set(string script_name)
-</pre>
-Set custom script name instead of $_SERVER['SCRIPT_NAME'] used by default.<br> 
-Useful for those using front controllers, when all requests are served by one PHP script.
-
-===pinba_server_name_set()===
-<pre>
-bool pinba_server_name_set(string server_name)
-</pre>
-Set custom server name instead of $_SERVER['SERVER_NAME'] used by default.<br> 
-
-===pinba_request_time_set()===
-<pre>
-bool pinba_request_time_set(float request_time)
-</pre>
-Set custom request time.
-
-===pinba_tag_set()===
-<pre>
-bool pinba_tag_set(string tag, string value)
-</pre>
-Set/update request tag.
-
-===pinba_tag_get()===
-<pre>
-string pinba_tag_get(string tag)
-</pre>
-Get previously set request tag value.
-
-===pinba_tag_delete()===
-<pre>
-bool pinba_tag_delete(string tag)
-</pre>
-Delete previously set request tag.
-
-===pinba_tags_get()===
-<pre>
-array pinba_tags_get()
-</pre>
-Return an array of all previously set request tags.
-
-===pinba_hostname_set()===
-<pre>
-bool pinba_hostname_set(string hostname)
-</pre>
-Set custom hostname instead of the result of ''gethostname()'' used by default.<br>
-
 ===pinba_flush()===
 <pre>
 void pinba_flush([string script_name][, int flags = 0])
@@ -327,6 +335,16 @@ You can use optional argument ''script_name'' to set custom script name.
 Possible values (it's a bitmask, so you can add the constants):
 *''PINBA_FLUSH_ONLY_STOPPED_TIMERS'' - flush only stopped timers (by default all existing timers are stopped and flushed) - available since v. 1.0.0.
 *''PINBA_FLUSH_RESET_DATA'' - reset common request data - available since version 1.1.0.
+
+NB: any timers flushed are also deleted.
+
+===pinba_reset()===
+<pre>
+void pinba_reset()
+</pre>
+Reset common request data.
+
+Available since: 1.1.1
 
 ==PinbaClient class==
 
